@@ -2,7 +2,7 @@ name: Google SEO Intelligence v2.1 monitor and optional Pages
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 * * * *'
   push:
     branches: [main]
 permissions:
