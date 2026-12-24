@@ -1,0 +1,74 @@
+GOOGLE SEO INTELLIGENCE v2.1 — WINDOWS QUICK START
+================================================
+
+Your v2.0 installation and saved data are safe if you follow these steps.
+Do not overwrite the old folder.
+
+1. Close the previous Google SEO Intelligence command window and stop any
+   background collection. In File Explorer open D:\.
+2. Rename D:\google-seo-intelligence to
+   D:\google-seo-intelligence-v2-backup. Keep that backup.
+3. Extract this entire ZIP into a fresh D:\google-seo-intelligence.
+   START.bat should be immediately inside that folder.
+4. Double-click START.bat. It installs the free dependencies if needed,
+   builds the app, and starts the local monitor. First setup requires
+   Node.js 20.19+ and Python 3.10+ (added to PATH).
+5. Open http://localhost:4321/ in Chrome or Edge. Keep the command window
+   open. Use the same hostname and port as v2 to retain browser preferences.
+6. Check Sources & monitoring. It shows live scheduler state, last checks,
+   stale or failed sources, retry details and next due time.
+
+AUTOMATIC COLLECTION
+The local runtime starts its scheduler automatically. Checks are due every
+six hours; a source posting or network delay can postpone detection. If you
+need a check now, click Run check now in Sources & monitoring.
+If a check fails, the previous data is kept, and the monitor tries again
+after 15 minutes (up to three short retries; a provider Retry-After can delay
+the next run). A healthy source is not evidence of exhaustive coverage.
+
+OPTIONAL BACKGROUND WINDOWS TASK
+After starting the app once, double-click ENABLE-SCHEDULE.bat and confirm.
+This creates a Windows task under your user. It wakes every 15 minutes,
+collects only when a check is due, and can deliver email while the app window
+is closed if your computer is awake and you are logged in.
+The scheduled run is NOT verified until Sources shows an actual execution.
+DISABLE-SCHEDULE.bat removes this optional task; your data stays intact.
+Do not configure both v2 and v2.1 tasks to run on the same installation.
+
+EMAIL NOTIFICATIONS
+Open Settings > Update alerts > Email alerts.
+- Add your email address, choose channel/importance, tick consent, Subscribe.
+- Configure email sender (SMTP) using a provider-approved hostname,
+  secure port 465 (TLS) or 587 (STARTTLS), sender, username and app credential.
+- Click Test email. Check your inbox/spam folder: SMTP acceptance alone
+  does not prove inbox delivery. Use Unsubscribe to stop an address.
+Private sender credentials and subscriptions stay in .gsi-private, not
+public/data, the ZIP or GitHub. Do not share this folder or your password.
+No paid provider is mandatory. Use a provider that allows SMTP sending.
+
+BROWSER POP-UPS
+Settings > Update alerts > Browser pop-ups > Enable > Save.
+Grant browser site notification permission, then click Send test pop-up.
+Newly observed recent releases or changes in ranking/service status are
+checked once per minute while a tab is open. No historical archive blast.
+Allow OS notifications. If denied, use browser site settings to allow them.
+The tab may be in the background; closed-browser delivery is not guaranteed
+or implemented as a Web Push service. Email can run without an open tab.
+
+OPTIONAL SAFE IMPORT
+If v2.0 collected additional local records, with the app closed click
+MIGRATE-V2.bat. It reads the sibling v2 backup and imports legacy-only
+records or more complete verified article evidence without overwriting
+corrected v2.1 records. It creates a pre-import backup. Do not delete v2.
+The previous MIGRATE-V1.bat is retained for the original v1 backup.
+
+ARCHIVE WORK
+BACKFILL-MORE.bat checks up to 100 pending pages, while BACKFILL-ALL.bat
+checks all remaining archive URLs. Checkpoints save every 20 outcomes.
+AUDIT-SITEMAP.bat runs an independent, resumable sitemap audit.
+Do not run these concurrently with a normal check; the lock prevents overlap.
+
+REVIEW
+Read SOURCE-COVERAGE.md and TEST-REPORT.md for the exact delivered snapshot,
+verified results, unresolved source issues and limitations.
+GitHub Pages is static: the local email service cannot run there. See README.

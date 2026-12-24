@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.tmp
+.DS_Store
+.venv/
+logs/
+_backups/
+public/data/*.lock
+public/data/*.tmp
+
+.gsi-private/
