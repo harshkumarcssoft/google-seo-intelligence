@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/inter';
+import 'lucide-static/font/lucide.css';
+import '../styles/app.css';
+import {sections} from '../scripts/config.mjs';
+const {section} = Astro.props;
+const current = sections[section] || {title:'Update details'};
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const link = (s:string) => s==='overview' ? base : base+s+'/';
+const groups=['Workspace','Monitor','Marketing','Resources','System'];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Independent intelligence workspace for official Google Search updates and documentation." />
+  <meta name="theme-color" content="#102c35" />
+  <link rel="icon" href={base+'favicon.svg'} />
+  <title>{current.title} · Google SEO Intelligence</title>
+</head>
+<body data-section={section} data-base={base}>
+  <a class="skip-link" href="#main">Skip navigation</a>
+  <div id="mobile-overlay" class="mobile-overlay" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <a class="brand" href={base} aria-label="Google SEO Intelligence home">
+      <div class="brand-mark"><i class="icon-radar" aria-hidden="true"></i></div>
+      <div><span class="brand-name">SEO Intelligence<span>.</span></span><small>GOOGLE SEARCH MONITOR</small></div>
+    </a>
+    <div class="workspace-label"><i class="icon-globe" aria-hidden="true"></i><div><b>Search intelligence</b><span>Public source workspace</span></div></div>
+    <nav class="side-nav">
+      {groups.map(group=><div class="nav-group"><div class="nav-heading">{group}</div>{Object.entries(sections).filter(([_,s])=>s.group===group).map(([key,s])=><a class:list={['nav-link',{active:key===section}]} href={link(key)} aria-current={key===section?'page':undefined}><i class={'icon-'+s.icon} aria-hidden="true"></i><span>{s.title}</span>{key==='notifications'&&<span class="nav-count" id="nav-count" hidden></span>}</a>)}</div>)}
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-status"><span class="mini-dot" id="side-dot"></span><div><b id="side-health">Loading source status</b><small id="side-checked">Official Google sources</small></div><a href={link('sources')} aria-label="View source health"><i class="icon-chevron-right"></i></a></div><p>Independent research workspace</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="top-left"><button id="menu-toggle" class="icon-button mobile-menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i class="icon-menu"></i></button><span class="crumb-start">Workspace</span><i class="icon-chevron-right crumb-icon"></i><span class="crumb-current">{current.title}</span></div>
+      <div class="top-actions"><button class="global-search" id="global-search" aria-label="Global search (Control K)"><i class="icon-search"></i><span>Search updates...</span><kbd>Ctrl K</kbd></button><a class="icon-button notification-link" href={link('notifications')} aria-label="Notifications"><i class="icon-bell"></i><span id="bell-dot" hidden></span></a><a class="avatar" href={link('settings')} aria-label="Settings">SI</a></div>
+    </header>
+    <main id="main" class="main" tabindex="-1"><div class="loading" role="status"><i class="icon-loader-circle"></i> Loading tracked updates…</div></main>
+    <footer class="footer"><span>Google SEO Intelligence · Independent, not affiliated with Google</span><a href={link('sources')}>Source transparency <i class="icon-arrow-up-right"></i></a></footer>
+  </div>
+  <dialog id="search-dialog" class="search-dialog"><form method="dialog" class="search-dialog-head"><i class="icon-search"></i><input id="global-query" aria-label="Search updates and modules" placeholder="Search updates, categories, resources..." autocomplete="off" /><button aria-label="Close search" class="icon-button" value="close"><i class="icon-x"></i></button></form><div class="search-results" id="search-results"></div><div class="search-dialog-foot"><span>Search all collected channels and workspace pages</span><kbd>Esc</kbd></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>import '../scripts/app.mjs';</script>
+</body>
+</html>

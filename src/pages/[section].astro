@@ -1,0 +1,9 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { sections } from '../scripts/config.mjs';
+export function getStaticPaths() {
+  return [...Object.keys(sections).filter(s=>s!=='overview'), 'details'].map(section=>({params:{section},props:{section}}));
+}
+const {section} = Astro.props;
+---
+<Shell section={section} />
